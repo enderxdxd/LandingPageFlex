@@ -21,6 +21,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import ArrowIcon from '@/components/shared/ArrowIcon'
 import { usePathname } from 'next/navigation'
 import { ChevronDown, ClipboardList, Lightbulb, Ticket, Users } from 'lucide-react'
 import { CONTACT_WHATSAPP_URL } from '@/lib/constants/contact'
@@ -41,11 +42,11 @@ import SocialLinks from '@/components/shared/SocialLinks'
  */
 const LINKS = [
   { id: 'unidades', label: 'Unidades', direct: false, desktop: true },
+  { id: 'horarios', label: 'Horários', direct: false, desktop: true },
   { id: 'estrutura', label: 'Estrutura', direct: false, desktop: true },
   { id: 'modalidades', label: 'Aulas', drawerLabel: 'Modalidades', direct: false, desktop: true },
   { id: 'equipamento', label: 'Equipamentos', direct: false, desktop: true },
   { id: 'galeria', label: 'Galeria', direct: false, desktop: true },
-  { id: 'horarios', label: 'Horários', direct: false, desktop: true },
   { id: 'grades-coletivas', label: 'Grade de aulas', direct: true, desktop: false },
 ] as const
 
@@ -150,6 +151,14 @@ export default function Header() {
   const [formsOpen, setFormsOpen] = useState(false)
   const [mobileFormsOpen, setMobileFormsOpen] = useState(false)
   const formsRef = useRef<HTMLDivElement>(null)
+  /* Fechada, a gaveta continua no DOM (só sai da tela por transform): sem
+     `inert` o Tab passeava pelos links invisíveis antes de chegar à página.
+     Vai pela propriedade do DOM porque o React 18 não conhece o atributo, e
+     por ref de callback porque a gaveta só monta depois que `useCompact`
+     responde — um efeito preso a `drawer` rodava antes dela existir. */
+  const drawerRef = (el: HTMLElement | null) => {
+    if (el) el.inert = !drawer
+  }
 
   const solid = useSyncExternalStore(
     subscribeHeaderSolid,
@@ -316,7 +325,7 @@ export default function Header() {
                                 <small>{item.description}</small>
                               </span>
                               <span className="nav-form-arrow" aria-hidden="true">
-                                →
+                                <ArrowIcon />
                               </span>
                             </Link>
                           )
@@ -397,6 +406,7 @@ export default function Header() {
             }}
           />
           <aside
+            ref={drawerRef}
             aria-hidden={!drawer}
             style={{
               position: 'fixed',
@@ -473,22 +483,6 @@ export default function Header() {
                 </a>
               ))}
 
-              {/* o drawer carrega Localização, que o nav desktop omite */}
-              <a
-                href={pathname === '/' ? '#localizacao' : '/#localizacao'}
-                onClick={() => setDrawer(false)}
-                style={{
-                  display: 'block',
-                  padding: '13px 0',
-                  fontFamily: 'var(--font-heading)',
-                  fontWeight: 600,
-                  textTransform: 'uppercase',
-                  fontSize: 22,
-                  borderBottom: '1px solid var(--color-divider)',
-                }}
-              >
-                Localização
-              </a>
 
               <div className="mobile-forms">
                 <button

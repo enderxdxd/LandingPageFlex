@@ -11,7 +11,6 @@ export default function UnitClasses({ unit }: UnitClassesProps) {
     <section className="unit-classes-section section-seam" aria-labelledby="unit-classes-title">
       <div className="unit-classes-heading">
         <div>
-          <p className="kicker">Catálogo FLEX</p>
           <h2 id="unit-classes-title" className="h-section">
             Aulas e modalidades
           </h2>

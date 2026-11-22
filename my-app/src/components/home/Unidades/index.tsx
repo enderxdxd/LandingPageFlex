@@ -14,9 +14,12 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
-import { unitsData, unitWhatsAppUrl } from '@/lib/constants/units-data'
+import { unitsData, unitMapUrl, unitWhatsAppUrl } from '@/lib/constants/units-data'
 import PhotoCrossfade from '@/components/shared/PhotoCrossfade'
+import ArrowIcon from '@/components/shared/ArrowIcon'
+import { TodayHours, UnitStatusBadge } from '@/components/shared/UnitLive'
 
 /** Precisa bater com a duração de panelIn/panelOut em globals.css. */
 const SWAP_MS = 420
@@ -170,7 +173,7 @@ export default function Unidades() {
             Escolha por onde começar
           </h2>
           <Link
-            className="btn btn-secondary"
+            className="btn btn-secondary only-wide"
             href={`/unidades/${unit.slug}`}
             style={{ padding: '10px 16px' }}
           >
@@ -179,6 +182,66 @@ export default function Unidades() {
         </div>
       </div>
 
+      {/* ── CELULAR: um cartão por unidade ───────────────────────────────────
+          No telefone o seletor + painel não funciona: a lista ocupa a tela, o
+          painel fica abaixo da dobra, e tocar num nome muda uma foto que a
+          pessoa não está vendo. Aqui cada unidade é um cartão completo — foto,
+          estado agora, horário de hoje, endereço e as ações — num trilho
+          horizontal nativo, com o próximo cartão aparecendo na borda. */}
+      <ul className="unit-rail only-compact" aria-label="Unidades Flex">
+        {unitsData.map((u, i) => (
+          <li key={u.slug} className="unit-card">
+            <Link
+              href={`/unidades/${u.slug}`}
+              className="unit-card-photo"
+              aria-label={`Abrir a página da unidade ${u.name}`}
+            >
+              <Image
+                src={u.wideImage}
+                alt={`Unidade ${u.name}`}
+                fill
+                sizes="(max-width: 999px) 84vw, 1px"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                style={{ objectFit: 'cover' }}
+              />
+              <span className="unit-card-scrim" aria-hidden="true" />
+              <span className="unit-card-title">
+                <span>{u.city}</span>
+                <strong>{u.name}</strong>
+              </span>
+            </Link>
+
+            <div className="unit-card-body">
+              <div className="unit-card-now">
+                <UnitStatusBadge unit={u} />
+                <TodayHours unit={u} />
+              </div>
+
+              <p className="unit-card-address">{u.addressShort}</p>
+
+              <div className="unit-card-actions">
+                <Link className="btn btn-primary" href={`/unidades/${u.slug}`}>
+                  Ver unidade
+                </Link>
+                <Link className="btn btn-secondary" href={`/horarios/${u.slug}`}>
+                  Grade de aulas
+                </Link>
+              </div>
+
+              <div className="unit-card-links">
+                <a href={unitMapUrl(u)} target="_blank" rel="noopener noreferrer">
+                  Como chegar <ArrowIcon size={13} />
+                </a>
+                <a href={unitWhatsAppUrl(u)} target="_blank" rel="noopener noreferrer">
+                  WhatsApp <ArrowIcon size={13} />
+                </a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div className="only-wide">
       <div
         style={{
           maxWidth: 'var(--content-max)',
@@ -215,7 +278,6 @@ export default function Unidades() {
                   gap: 16,
                   width: '100%',
                   padding: '22px 4px',
-                  paddingLeft: on ? 14 : 4,
                   background: 'transparent',
                   border: 0,
                   borderBottom: '1px solid var(--color-divider)',
@@ -227,17 +289,24 @@ export default function Unidades() {
                   fontSize: 'clamp(26px,3vw,44px)',
                   lineHeight: 1,
                   color: on ? 'var(--color-accent-600)' : 'var(--color-text)',
-                  transition: 'color .25s var(--ease-arch), padding-left .25s var(--ease-arch)',
+                  transition: 'color .25s var(--ease-arch)',
                 }}
               >
-                <span>{u.name}</span>
+                <span
+                  style={{
+                    transform: on ? 'translateX(10px)' : 'none',
+                    transition: 'transform .25s var(--ease-arch)',
+                  }}
+                >
+                  {u.name}
+                </span>
                 <span
                   style={{
                     fontFamily: 'var(--font-body)',
                     fontSize: 12,
                     letterSpacing: '.1em',
                     whiteSpace: 'nowrap',
-                    color: 'color-mix(in srgb, var(--color-text) 45%, transparent)',
+                    color: 'color-mix(in srgb, var(--color-text) 62%, transparent)',
                   }}
                 >
                   {railMeta(u.slug, u.area)}
@@ -268,7 +337,9 @@ export default function Unidades() {
               sizes={PANEL_SIZES}
               warm={warm}
             />
-            <span className="open-unit">Ver unidade →</span>
+            <span className="open-unit">
+              Ver unidade <ArrowIcon size={12} />
+            </span>
           </Link>
 
           {/* o texto é que faz o crossfade — os dois painéis dividem a célula,
@@ -280,6 +351,7 @@ export default function Unidades() {
             )}
           </div>
         </div>
+      </div>
       </div>
     </section>
   )

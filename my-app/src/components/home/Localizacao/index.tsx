@@ -13,6 +13,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { unitsData, unitMapUrl, unitWhatsAppUrl } from '@/lib/constants/units-data'
+import ArrowIcon from '@/components/shared/ArrowIcon'
 import PhotoCrossfade from '@/components/shared/PhotoCrossfade'
 import Reveal from '@/components/shared/Reveal'
 import SocialLinks from '@/components/shared/SocialLinks'
@@ -49,7 +50,7 @@ export default function Localizacao() {
   return (
     <section
       id="localizacao"
-      className="section-seam"
+      className="section-seam only-wide"
       style={{ padding: 'var(--band) var(--edge)' }}
     >
       <div style={{ maxWidth: 'var(--content-max)', margin: '0 auto' }}>
@@ -102,18 +103,19 @@ export default function Localizacao() {
                     gap: 16,
                     width: '100%',
                     padding: '20px 4px',
-                    paddingLeft: on ? 14 : 4,
                     background: 'transparent',
                     border: 0,
                     borderBottom: '1px solid var(--color-divider)',
                     cursor: 'pointer',
                     textAlign: 'left',
                     color: on ? 'var(--color-accent-600)' : 'var(--color-text)',
-                    transition: 'color .25s var(--ease-arch), padding-left .25s var(--ease-arch)',
+                    transition: 'color .25s var(--ease-arch)',
                   }}
                 >
                   <span
                     style={{
+                      transform: on ? 'translateX(10px)' : 'none',
+                      transition: 'transform .25s var(--ease-arch)',
                       fontFamily: 'var(--font-heading)',
                       fontWeight: 600,
                       textTransform: 'uppercase',
@@ -192,7 +194,9 @@ export default function Localizacao() {
                 sizes={FRAME_SIZES}
                 warm={warm}
               />
-              <span className="open-unit">Ver unidade →</span>
+              <span className="open-unit">
+              Ver unidade <ArrowIcon size={12} />
+            </span>
             </Link>
 
             <p style={{ margin: '22px 0 6px', fontSize: 15, lineHeight: 1.6 }}>

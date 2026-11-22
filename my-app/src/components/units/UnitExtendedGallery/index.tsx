@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import ArrowIcon from '@/components/shared/ArrowIcon'
 import { useEffect, useState } from 'react'
 import type { Unit } from '@/lib/constants/units-data'
 
@@ -54,7 +55,6 @@ export default function UnitExtendedGallery({ unit }: UnitExtendedGalleryProps) 
     <section className="unit-gallery-section" aria-labelledby="unit-gallery-title">
       <div className="unit-gallery-heading">
         <div>
-          <p className="kicker">Conheça os espaços</p>
           <h2 id="unit-gallery-title" className="h-section">
             Galeria da unidade
           </h2>
@@ -122,7 +122,7 @@ export default function UnitExtendedGallery({ unit }: UnitExtendedGalleryProps) 
             }}
             aria-label="Foto anterior"
           >
-            ←
+            <ArrowIcon size={20} back />
           </button>
           <div className="unit-lightbox-image" onClick={event => event.stopPropagation()}>
             <Image
@@ -144,7 +144,7 @@ export default function UnitExtendedGallery({ unit }: UnitExtendedGalleryProps) 
             }}
             aria-label="Próxima foto"
           >
-            →
+            <ArrowIcon size={20} />
           </button>
           <p className="unit-lightbox-counter">
             {selectedIndex + 1} / {unit.images.length}

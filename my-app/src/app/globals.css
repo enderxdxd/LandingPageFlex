@@ -94,89 +94,8 @@
     font-weight: 700;
   }
 
-  .gradient-bg {
-    @apply bg-gradient-to-r from-flex-primary to-flex-secondary;
-  }
-
   .glass-effect {
     @apply backdrop-blur-lg bg-white/10 border border-white/20;
-  }
-
-  .scroll-section {
-    position: relative;
-    width: 100%;
-  }
-
-  .animate-on-scroll {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .animate-on-scroll.animate {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .flex-primary {
-    color: var(--color-primary);
-  }
-
-  .flex-secondary {
-    background-color: var(--color-navy);
-  }
-
-  .flex-accent {
-    background-color: var(--color-accent);
-    color: var(--color-dark);
-  }
-
-  .flex-light {
-    color: var(--color-light);
-  }
-
-  .flex-light-gray {
-    background-color: #F1F5F9;
-  }
-
-  .hero-section {
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-content {
-    transform: translateY(0);
-    opacity: 1;
-    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-  }
-
-  .animate-element {
-    will-change: transform, opacity;
-  }
-
-  .units-swiper .swiper-pagination {
-    bottom: 0 !important;
-  }
-
-  .units-swiper .swiper-pagination-bullet {
-    background: var(--color-primary) !important;
-    opacity: 0.3 !important;
-  }
-
-  .units-swiper .swiper-pagination-bullet-active {
-    opacity: 1 !important;
-  }
-
-  @media (max-width: 767px) {
-    .scroll-section {
-      padding: 2rem 0;
-    }
-
-    .hero-section {
-      min-height: 100vh;
-      padding: 2rem 0;
-    }
   }
 }
 
@@ -427,10 +346,10 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
 }
 .nocturne .schedule-unit-link small {
   margin-top: 6px;
-  color: color-mix(in srgb, var(--color-text) 50%, transparent);
-  font-size: 11px;
+  color: color-mix(in srgb, var(--color-text) 62%, transparent);
+  font-size: 12px;
 }
-.nocturne .schedule-unit-link > span:last-child {
+.nocturne .schedule-unit-link > svg {
   color: var(--color-accent-400);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -456,67 +375,57 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
   max-width: var(--content-max);
   margin: 0 auto;
 }
-.nocturne .schedule-back {
-  padding-left: 0;
-}
 .nocturne .schedule-unit-tabs {
   display: flex;
   gap: 8px;
-  margin: 24px 0 clamp(42px, 6vw, 76px);
-  padding-bottom: 3px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.nocturne .schedule-unit-tabs::-webkit-scrollbar {
-  display: none;
+  margin: 12px 0 clamp(28px, 5vw, 64px);
 }
 .nocturne .schedule-unit-tabs .btn {
   flex: 0 0 auto;
   white-space: nowrap;
 }
+/* no celular as quatro unidades não cabiam numa linha e Palmas ficava
+   cortada atrás de uma rolagem que ninguém percebe: 2 × 2, todas à vista */
+@media (max-width: 520px) {
+  .nocturne .schedule-unit-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .nocturne .schedule-unit-tabs .btn {
+    padding-inline: 8px;
+  }
+}
+
 .nocturne .schedule-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
-  gap: clamp(34px, 6vw, 92px);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+  gap: 20px clamp(34px, 6vw, 92px);
   align-items: end;
-  margin-bottom: clamp(38px, 5vw, 66px);
+  margin-bottom: clamp(24px, 4vw, 56px);
 }
 .nocturne .schedule-hero h1 {
-  max-width: 12ch;
   margin: 0;
-  font-size: clamp(48px, 8vw, 116px);
-  line-height: 0.86;
+  font-size: clamp(40px, 7vw, 104px);
+  line-height: 0.9;
 }
-.nocturne .schedule-hero > div:first-child > p:last-child {
-  max-width: 60ch;
-  margin: 24px 0 0;
-  color: color-mix(in srgb, var(--color-text) 62%, transparent);
-  font-size: 15px;
-  line-height: 1.65;
+/* o nome da unidade em outra linha e na cor da marca: é o que distingue
+   esta página das outras três iguais */
+.nocturne .schedule-hero h1 span {
+  display: block;
+  color: var(--color-accent-300);
 }
 .nocturne .schedule-hero-meta {
   display: grid;
-  gap: 18px;
-  padding-top: 22px;
-  border-top: 1px solid var(--color-divider);
+  gap: 12px;
 }
-.nocturne .schedule-hero-meta > div {
+.nocturne .schedule-hero-now {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 18px;
+  gap: 6px 16px;
 }
-.nocturne .schedule-hero-meta span {
-  color: color-mix(in srgb, var(--color-text) 48%, transparent);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.nocturne .schedule-hero-meta strong {
-  font-size: 13px;
-  font-weight: 500;
-  text-align: right;
-}
+
 .nocturne .schedule-state {
   display: grid;
   justify-items: center;
@@ -532,10 +441,10 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
   margin: 0;
   font-size: clamp(30px, 4vw, 52px);
 }
-.nocturne .schedule-state > p:not(.kicker) {
+.nocturne .schedule-state > p {
   max-width: 52ch;
   margin: 12px 0 24px;
-  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  color: color-mix(in srgb, var(--color-text) 64%, transparent);
 }
 .nocturne .schedule-spinner {
   width: 42px;
@@ -562,11 +471,11 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
 .nocturne .schedule-type-tabs button {
   display: grid;
   gap: 4px;
-  min-height: 70px;
+  min-height: 64px;
   padding: 12px 18px;
   border: 0;
   background: var(--color-bg);
-  color: color-mix(in srgb, var(--color-text) 58%, transparent);
+  color: color-mix(in srgb, var(--color-text) 64%, transparent);
   font-family: var(--font-heading);
   font-size: 18px;
   font-weight: 600;
@@ -580,9 +489,10 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
 }
 .nocturne .schedule-type-tabs small {
   font-family: var(--font-body);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 .nocturne .schedule-viewer {
   overflow: hidden;
@@ -593,44 +503,82 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
 }
 .nocturne .schedule-viewer-header {
   display: flex;
-  align-items: end;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: clamp(20px, 3vw, 32px);
+  gap: 14px 24px;
+  padding: clamp(16px, 2.4vw, 28px);
   border-bottom: 1px solid var(--color-divider);
 }
 .nocturne .schedule-viewer-header h2 {
   margin: 0;
-  font-size: clamp(26px, 3vw, 38px);
+  font-size: clamp(24px, 3vw, 38px);
 }
-.nocturne .schedule-viewer-header p:last-child {
-  margin: 8px 0 0;
-  color: color-mix(in srgb, var(--color-text) 52%, transparent);
-  font-size: 12px;
+.nocturne .schedule-viewer-header p {
+  margin: 6px 0 0;
+  color: color-mix(in srgb, var(--color-text) 64%, transparent);
+  font-size: 13px;
 }
 .nocturne .schedule-viewer-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 9px;
+  gap: 8px;
 }
-.nocturne .schedule-pdf-shell {
-  padding: clamp(10px, 2vw, 22px);
+
+/* — as folhas da grade, desenhadas pelo pdf.js —
+   O papel fica branco (é o documento da unidade, com as cores dele), mas
+   assentado no fundo do tema com sombra macia: lê como folha sobre a mesa,
+   não como um buraco branco na página. */
+.nocturne .schedule-sheet {
+  position: relative;
+  min-height: 280px;
+  padding: clamp(8px, 2vw, 22px);
   background: var(--color-bg);
 }
-.nocturne .schedule-pdf-frame {
+.nocturne .schedule-sheet-pages {
+  display: grid;
+  gap: clamp(8px, 2vw, 18px);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.nocturne .schedule-sheet-page {
   display: block;
   width: 100%;
-  height: min(76vh, 900px);
-  min-height: 620px;
-  border: 0;
-  border-radius: var(--radius-md);
+  height: auto;
+  border-radius: var(--radius-sm);
   background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  animation: sheetIn 420ms var(--ease-arch) both;
 }
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.nocturne .schedule-sheet-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+.nocturne .schedule-sheet-wait p {
+  margin: 0 0 14px;
+}
+.nocturne .schedule-sheet-wait .schedule-spinner {
+  margin-bottom: 14px;
+}
+
 .nocturne .schedule-notice {
   display: grid;
   grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(28px, 5vw, 72px);
+  gap: 16px clamp(28px, 5vw, 72px);
   margin-top: clamp(34px, 5vw, 64px);
   padding: clamp(24px, 4vw, 44px) 0;
   border-top: 1px solid var(--color-divider);
@@ -646,8 +594,9 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
   margin: 0;
   padding: 0;
   list-style: none;
-  color: color-mix(in srgb, var(--color-text) 66%, transparent);
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
   font-size: 14px;
+  line-height: 1.55;
 }
 .nocturne .schedule-notice li::before {
   content: '';
@@ -655,24 +604,22 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
   width: 18px;
   height: 1px;
   margin: 0 10px 4px 0;
-  background: var(--color-accent-600);
+  background: var(--brand-line);
+}
+.nocturne .schedule-notice a {
+  color: var(--color-accent-300);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 @media (max-width: 760px) {
   .nocturne .schedule-hero,
   .nocturne .schedule-notice {
     grid-template-columns: minmax(0, 1fr);
   }
-  .nocturne .schedule-viewer-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .nocturne .schedule-viewer-actions,
-  .nocturne .schedule-viewer-actions .btn {
+  .nocturne .schedule-viewer-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     width: 100%;
-  }
-  .nocturne .schedule-pdf-frame {
-    height: 68vh;
-    min-height: 500px;
   }
 }
 
@@ -689,13 +636,13 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
       clamp(200px, 30vh, 420px)
   );
 }
-.nocturne #rede { --seam-lift: 0%; }
-.nocturne #unidades { --seam-lift: 3%; }
+.nocturne #unidades { --seam-lift: 0%; }
+.nocturne #horarios { --seam-lift: 4%; }
 .nocturne #estrutura { --seam-lift: 8%; }
-.nocturne #modalidades { --seam-lift: 11%; }
-.nocturne #equipamento { --seam-lift: 14%; }
+.nocturne #modalidades { --seam-lift: 12%; }
+.nocturne #equipamento { --seam-lift: 16%; }
 .nocturne #galeria { --seam-lift: 20%; }
-.nocturne #horarios { --seam-lift: 26%; }
+.nocturne #rede { --seam-lift: 25%; }
 .nocturne #localizacao { --seam-lift: 30%; }
 
 /* the single bridge between the last pinned chapter and the first section */
@@ -728,7 +675,9 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
   font-size: 11px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-text) 45%, transparent);
+  /* 45% dava 3,9:1 sobre o fundo — abaixo do mínimo de 4,5:1 para texto
+     pequeno. 62% passa com folga e continua lendo como rótulo. */
+  color: color-mix(in srgb, var(--color-text) 62%, transparent);
 }
 
 .nocturne .mono {
@@ -930,21 +879,6 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
   text-align: left !important;
 }
 
-.nocturne .form-page-icon {
-  width: 54px !important;
-  height: 54px !important;
-  margin: 0 0 28px !important;
-  border: 1px solid color-mix(in srgb, var(--color-accent-400) 34%, transparent);
-  border-radius: var(--radius-md) !important;
-  background: color-mix(in srgb, var(--color-accent-600) 14%, var(--color-stage)) !important;
-  color: var(--color-accent-300);
-}
-
-.nocturne .form-page-icon svg {
-  color: currentColor !important;
-  font-size: 25px !important;
-}
-
 .nocturne .form-page-hero h1 {
   max-width: 10ch;
   margin: 0 0 18px !important;
@@ -995,8 +929,7 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
 }
 
 .nocturne .form-card input:not([type='file']),
-.nocturne .form-card textarea,
-.nocturne .form-card .custom-select > div > button {
+.nocturne .form-card textarea {
   border: 1px solid var(--color-divider) !important;
   border-radius: var(--radius-md) !important;
   background: color-mix(in srgb, var(--color-stage) 72%, transparent) !important;
@@ -1008,8 +941,7 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
 }
 
 .nocturne .form-card input:not([type='file']):focus,
-.nocturne .form-card textarea:focus,
-.nocturne .form-card .custom-select > div > button:focus-visible {
+.nocturne .form-card textarea:focus {
   border-color: var(--color-accent-500) !important;
   background: color-mix(in srgb, var(--color-stage) 88%, transparent) !important;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-600) 17%, transparent) !important;
@@ -1026,28 +958,6 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
 
 .nocturne .form-card input[type='checkbox'] {
   accent-color: var(--color-accent-600);
-}
-
-.nocturne .form-card .custom-select > div > button span {
-  color: color-mix(in srgb, var(--color-text) 72%, transparent) !important;
-}
-
-.nocturne .form-card .custom-select > div > div.absolute {
-  overflow: hidden;
-  border: 1px solid var(--color-divider) !important;
-  border-radius: var(--radius-md) !important;
-  background: color-mix(in srgb, var(--color-surface) 98%, transparent) !important;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.32) !important;
-}
-
-.nocturne .form-card .custom-select > div > div.absolute button {
-  color: var(--color-text) !important;
-  background: transparent !important;
-}
-
-.nocturne .form-card .custom-select > div > div.absolute button:hover,
-.nocturne .form-card .custom-select > div > div.absolute button:focus-visible {
-  background: color-mix(in srgb, var(--color-accent-600) 13%, transparent) !important;
 }
 
 .nocturne .form-card label[for='arquivo'],
@@ -1099,18 +1009,6 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
   color: var(--color-text) !important;
 }
 
-.nocturne .form-success-card > div:last-child button:first-child {
-  border-radius: var(--radius-md) !important;
-  background: var(--color-accent-700) !important;
-}
-
-.nocturne .form-success-card > div:last-child button:last-child {
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-md) !important;
-  background: transparent !important;
-  color: var(--color-text) !important;
-}
-
 @media (max-width: 900px) {
   .nocturne .form-page-content {
     grid-template-columns: minmax(0, 1fr);
@@ -1133,10 +1031,6 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
 
   .nocturne .form-page-content {
     gap: 34px;
-  }
-
-  .nocturne .form-page-icon {
-    margin-bottom: 22px !important;
   }
 
   .nocturne .form-card {
@@ -1339,8 +1233,8 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
   border: 1px solid var(--color-divider);
   border-radius: 50%;
   font-family: var(--font-mono);
-  font-size: 11px;
-  color: color-mix(in srgb, var(--color-text) 56%, transparent);
+  font-size: 12px;
+  color: color-mix(in srgb, var(--color-text) 62%, transparent);
 }
 
 .nocturne .unit-class-grid {
@@ -1379,7 +1273,8 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
   max-width: var(--content-max);
   margin: 22px auto 0;
   padding: 16px 18px;
-  border-left: 2px solid var(--color-accent-400);
+  border: 1px solid color-mix(in srgb, var(--color-accent-600) 28%, transparent);
+  border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--color-accent-600) 8%, transparent);
   color: color-mix(in srgb, var(--color-text) 64%, transparent);
   font-size: 12px;
@@ -1397,10 +1292,10 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
 .nocturne .unit-gallery-count {
   margin: 0 0 4px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-text) 50%, transparent);
+  color: color-mix(in srgb, var(--color-text) 62%, transparent);
 }
 
 .nocturne .unit-gallery-grid {
@@ -1716,7 +1611,7 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
   right: 0;
   top: -1px;
   height: 2px;
-  background: var(--color-accent-600);
+  background: var(--brand-line);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--dur-ui) var(--ease-arch);
@@ -1974,6 +1869,1088 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
   padding: 0 20px 0 15px;
 }
 
+/* ══ Identidade: os azuis da logomarca ════════════════════════════════════════
+   Tirados do próprio símbolo — a cápsula vai do azul-céu ao royal, cortada pelo
+   traço branco. O degradê aparece só em FIO (barra do índice, marca de hoje),
+   nunca em superfície: é assinatura, não papel de parede.
+   ═════════════════════════════════════════════════════════════════════════════ */
+:root {
+  --brand-sky: #1f9cf0;
+  --brand-royal: #0c40d2;
+  --brand-line: linear-gradient(90deg, var(--brand-sky), var(--brand-royal));
+}
+
+/* Duas versões do mesmo conteúdo, escolhidas por CSS e não por JS: com um hook
+   de largura o celular (98% do tráfego) receberia primeiro o HTML de desktop e
+   trocaria depois da hidratação, com a página pulando. */
+@media (min-width: 1000px) {
+  .nocturne .only-compact {
+    display: none !important;
+  }
+}
+@media (max-width: 999px) {
+  .nocturne .only-wide {
+    display: none !important;
+  }
+
+  /* No celular a faixa entre seções era de 72px em cima + 72px embaixo: a cada
+     emenda, um sexto da tela vazio. 56px mantém o respiro e devolve quase uma
+     tela inteira ao longo da home. */
+  .nocturne {
+    --band: 56px;
+  }
+  .nocturne .stage-bridge {
+    height: 44px;
+  }
+
+  /* as quatro unidades cabem na largura — nada escondido atrás de rolagem */
+  .nocturne nav.unit-tabs a {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding: 0 10px;
+  }
+}
+
+/* ── Cabeçalhos de seção e de página ────────────────────────────────────────── */
+.nocturne .section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 20px;
+  margin-bottom: clamp(22px, 3vw, 44px);
+}
+.nocturne .section-note {
+  margin: 14px 0 0;
+  max-width: 70ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--color-text) 52%, transparent);
+}
+.nocturne .page-title {
+  margin: clamp(14px, 3vw, 36px) 0 12px;
+  font-size: clamp(44px, 8vw, 104px);
+  line-height: 0.9;
+}
+.nocturne .page-lead {
+  margin: 0 0 clamp(24px, 4vw, 48px);
+  max-width: 60ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--color-text) 64%, transparent);
+}
+.nocturne .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--color-accent-300);
+}
+
+/* ── Estado ao vivo ─────────────────────────────────────────────────────────── */
+.nocturne .unit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+.nocturne .unit-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-neutral-600);
+}
+.nocturne .unit-badge[data-open='true'] {
+  color: var(--color-open-text);
+}
+.nocturne .unit-badge[data-open='true'] .unit-badge-dot {
+  background: var(--color-open-dot);
+}
+
+.nocturne .unit-today {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.nocturne .unit-today-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 52%, transparent);
+}
+.nocturne .unit-today-range {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ── Unidades no celular: trilho de cartões ────────────────────────────────────
+   Rolagem horizontal nativa, com o cartão seguinte aparecendo na borda — o
+   mesmo sinal de continuidade da galeria, sem seta nem instrução. Os cartões
+   esticam à mesma altura, então as ações ficam alinhadas mesmo com endereços
+   de 1 e de 3 linhas.
+   ──────────────────────────────────────────────────────────────────────────── */
+.nocturne .unit-rail {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 2px var(--edge) 6px;
+  list-style: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--edge);
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.nocturne .unit-rail::-webkit-scrollbar {
+  display: none;
+}
+.nocturne .unit-card {
+  flex: 0 0 84vw;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 66%, transparent);
+  box-shadow: 0 0 0 1px var(--color-divider);
+}
+.nocturne .unit-card-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: var(--color-neutral-900);
+}
+.nocturne .unit-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 12, 20, 0) 42%, rgba(11, 12, 20, 0.86) 100%);
+}
+.nocturne .unit-card-title {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.nocturne .unit-card-title > span {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(233, 233, 237, 0.78);
+}
+.nocturne .unit-card-title > strong {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  text-transform: uppercase;
+  font-size: 36px;
+  line-height: 0.94;
+}
+.nocturne .unit-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 16px 6px;
+}
+.nocturne .unit-card-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.nocturne .unit-card-address {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--color-text) 68%, transparent);
+}
+.nocturne .unit-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+}
+.nocturne .unit-card-actions .btn {
+  padding-inline: 8px;
+}
+.nocturne .unit-card-links {
+  display: flex;
+  gap: 22px;
+  border-top: 1px solid var(--color-divider);
+}
+.nocturne .unit-card-links a,
+.nocturne .hours-row-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--color-accent-300);
+}
+
+/* ── Quadro de horários ────────────────────────────────────────────────────────
+   Uma unidade por faixa, a semana em três colunas. A coluna de hoje leva o fio
+   da marca em cima — quem veio saber que horas abre hoje acha sem ler rótulo.
+   As horas vão sem espaço em volta do traço: é o que faz 04:30–23:00 caber
+   numa coluna de 82px num aparelho de 360.
+   ──────────────────────────────────────────────────────────────────────────── */
+.nocturne .hours-board {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: var(--color-divider);
+}
+@media (min-width: 900px) {
+  .nocturne .hours-board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1320px) {
+  .nocturne .hours-board {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.nocturne .hours-row {
+  padding: 14px 12px 2px;
+  background: var(--color-bg);
+}
+.nocturne .hours-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin: 0 2px 12px;
+}
+.nocturne .hours-row-name {
+  margin: 0;
+  font-size: 23px;
+}
+.nocturne .hours-week {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0;
+}
+.nocturne .hours-week > div {
+  position: relative;
+  padding: 10px 4px 9px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+}
+.nocturne .hours-week dt {
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--color-text) 56%, transparent);
+}
+.nocturne .hours-week dd {
+  margin: 0;
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.nocturne .hours-week dd > span[aria-hidden] {
+  margin: 0 -0.12em;
+  color: color-mix(in srgb, var(--color-text) 46%, transparent);
+}
+.nocturne .hours-week > div[data-today] {
+  background: color-mix(in srgb, var(--color-accent-600) 15%, transparent);
+}
+.nocturne .hours-week > div[data-today]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--brand-line);
+}
+.nocturne .hours-week > div[data-today] dt {
+  color: var(--color-accent-300);
+}
+.nocturne .hours-week > div[data-today] dd {
+  font-weight: 600;
+}
+.nocturne .hours-today-tag {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.nocturne .hours-row-links {
+  display: flex;
+  gap: 22px;
+  margin: 4px 2px 0;
+}
+
+/* ── Página da unidade: topo ─────────────────────────────────────────────────── */
+.nocturne .unit-top {
+  padding: clamp(16px, 3vw, 40px) var(--edge) clamp(36px, 5vw, 64px);
+}
+.nocturne .unit-top-inner {
+  display: grid;
+  gap: clamp(12px, 2vw, 20px);
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+.nocturne .unit-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 calc(var(--edge) * -1);
+  padding: 0 var(--edge);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nocturne .unit-tabs::-webkit-scrollbar {
+  display: none;
+}
+.nocturne .unit-tabs a {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--color-divider);
+  border-radius: 999px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
+  transition: color var(--dur-micro) var(--ease-arch),
+    border-color var(--dur-micro) var(--ease-arch),
+    background var(--dur-micro) var(--ease-arch);
+}
+.nocturne .unit-tabs a[aria-current='page'] {
+  color: var(--color-text);
+  border-color: var(--color-accent-600);
+  background: color-mix(in srgb, var(--color-accent-600) 16%, transparent);
+}
+/* estrutura da unidade em etiquetas: onze itens em cinco linhas, não em onze */
+.nocturne .feature-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nocturne .feature-chips li {
+  padding: 7px 12px;
+  border: 1px solid var(--color-divider);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--color-text) 82%, transparent);
+}
+.nocturne .unit-hero-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  background: var(--color-neutral-900);
+}
+@media (min-width: 760px) {
+  .nocturne .unit-hero-photo {
+    aspect-ratio: 21 / 9;
+  }
+}
+/* a foto assenta ao carregar — a única animação do topo, e ela não segura
+   nenhuma informação: nome, estado e ações já estão pintados */
+.nocturne .unit-hero-photo img,
+.nocturne .hero-frame {
+  animation: photoSettle 1400ms var(--ease-arch) both;
+}
+@keyframes photoSettle {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: none;
+  }
+}
+.nocturne .unit-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 12, 20, 0) 36%, rgba(11, 12, 20, 0.88) 100%);
+}
+.nocturne .unit-hero-caption {
+  position: absolute;
+  left: clamp(16px, 3vw, 40px);
+  right: clamp(16px, 3vw, 40px);
+  bottom: clamp(14px, 3vw, 36px);
+}
+.nocturne .unit-hero-caption p {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(233, 233, 237, 0.78);
+}
+.nocturne .unit-hero-caption h1 {
+  margin: 0;
+  font-size: clamp(46px, 9vw, 120px);
+  line-height: 0.88;
+}
+.nocturne .unit-now {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 66%, transparent);
+  box-shadow: 0 0 0 1px var(--color-divider);
+}
+.nocturne .unit-now-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.nocturne .unit-now-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.nocturne .unit-now-actions .btn-primary {
+  grid-column: 1 / -1;
+}
+@media (min-width: 900px) {
+  .nocturne .unit-now {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 18px 22px;
+  }
+  .nocturne .unit-now-state {
+    justify-content: flex-start;
+    gap: 28px;
+  }
+  .nocturne .unit-now-actions {
+    display: flex;
+  }
+}
+
+/* ── Herói: a barra do índice marca o tempo do giro ──────────────────────────── */
+.nocturne .hero-index[data-auto='true'] a[aria-current='true']::before {
+  animation: heroFill var(--hero-rotate, 6500ms) linear both;
+}
+@keyframes heroFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ── Formulários: seletor nativo ──────────────────────────────────────────────
+   O campo fechado tem o desenho dos outros inputs; a lista aberta é a do
+   aparelho. `color-scheme: dark` faz o menu do desktop sair escuro também. */
+.nocturne .custom-select-field {
+  position: relative;
+}
+.nocturne .custom-select select {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 44px 12px 16px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-stage) 72%, transparent);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 16px; /* abaixo de 16px o iPhone dá zoom ao tocar */
+  color-scheme: dark;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color var(--dur-micro) var(--ease-arch),
+    background var(--dur-micro) var(--ease-arch);
+}
+.nocturne .custom-select select[data-empty] {
+  color: color-mix(in srgb, var(--color-text) 56%, transparent);
+}
+.nocturne .custom-select select:focus-visible {
+  outline: none;
+  border-color: var(--color-accent-500);
+  background: color-mix(in srgb, var(--color-stage) 88%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-600) 17%, transparent);
+}
+.nocturne .custom-select select[aria-invalid='true'] {
+  border-color: #f87171;
+}
+.nocturne .custom-select option {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+.nocturne .custom-select-chevron {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  color: color-mix(in srgb, var(--color-text) 64%, transparent);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* ── Formulários: avisos ───────────────────────────────────────────────────────
+   Eram quatro caixas em quatro cores (amarelo, laranja, roxo, amarelo de
+   novo), cada uma com ícone e marcadores "•" digitados. Agora é um aviso só:
+   superfície do tema, título em peso e, quando é regra que a pessoa precisa
+   cumprir, a borda um tom mais forte. */
+.nocturne .form-note {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-text) 3%, transparent);
+  color: color-mix(in srgb, var(--color-text) 74%, transparent);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.nocturne .form-note[data-tone='attention'] {
+  border-color: color-mix(in srgb, var(--color-text) 30%, transparent);
+}
+.nocturne .form-note p {
+  margin: 0;
+}
+.nocturne .form-note strong,
+.nocturne .form-note-title {
+  color: var(--color-text);
+}
+.nocturne .form-note-title {
+  margin: 0 0 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.nocturne .form-note-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nocturne .form-note-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.nocturne .form-note-list li::before {
+  content: '';
+  flex: 0 0 14px;
+  height: 1px;
+  transform: translateY(-4px);
+  background: var(--brand-line);
+}
+.nocturne .form-info-card .form-note-list {
+  color: color-mix(in srgb, var(--color-text) 74%, transparent);
+  font-size: 14px;
+}
+.nocturne .form-page-rule {
+  margin: 14px 0 0;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.nocturne .form-legal-link {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+}
+.nocturne .form-legal-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent-300);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nocturne .form-success-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 22px;
+  border: 1px solid color-mix(in srgb, var(--color-open-dot) 45%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-open-dot) 14%, transparent);
+  color: var(--color-open-text);
+  font-size: 28px;
+}
+.nocturne .form-success-card .form-note {
+  margin-bottom: 18px;
+  text-align: left;
+}
+.nocturne .form-success-card .btn + .btn {
+  margin-top: 10px;
+}
+
+/* ── Páginas legais ────────────────────────────────────────────────────────────
+   Uma coluna de leitura (70 caracteres), títulos na fonte da marca e o resto
+   em texto corrido. Nenhum cartão: eram uma caixa branca com sombra para cada
+   parágrafo, o que transformava um documento numa vitrine. */
+.nocturne .legal-page {
+  padding: calc(66px + clamp(24px, 5vw, 64px)) var(--edge) var(--band);
+}
+.nocturne .legal-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.nocturne .legal-head {
+  margin-bottom: clamp(28px, 5vw, 56px);
+  padding-bottom: clamp(20px, 3vw, 32px);
+  border-bottom: 1px solid var(--color-divider);
+}
+.nocturne .legal-head .page-lead {
+  margin-bottom: 10px;
+}
+.nocturne .legal-updated {
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+.nocturne .legal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.nocturne .legal-prose {
+  color: color-mix(in srgb, var(--color-text) 80%, transparent);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.nocturne .legal-prose > section + section,
+.nocturne .legal-prose > section + aside,
+.nocturne .legal-prose > p + ol {
+  margin-top: clamp(32px, 5vw, 48px);
+}
+.nocturne .legal-prose h2 {
+  margin: 0 0 12px;
+  color: var(--color-text);
+  font-size: clamp(26px, 3.4vw, 34px);
+  line-height: 1.05;
+}
+.nocturne .legal-prose h3 {
+  margin: 24px 0 8px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.nocturne .legal-prose h4 {
+  margin: 18px 0 4px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.nocturne .legal-prose p {
+  margin: 0 0 14px;
+}
+.nocturne .legal-prose strong {
+  color: var(--color-text);
+}
+.nocturne .legal-prose a:not(.btn) {
+  color: var(--color-accent-300);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nocturne .legal-prose .legal-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.nocturne .legal-prose ul {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.nocturne .legal-prose ul > li {
+  position: relative;
+  padding-left: 26px;
+}
+.nocturne .legal-prose ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  width: 14px;
+  height: 1px;
+  background: var(--brand-line);
+}
+.nocturne .legal-sub {
+  margin-top: -4px !important;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+.nocturne .legal-callout {
+  margin: 20px 0;
+  padding: 20px 22px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+}
+.nocturne .legal-callout > :first-child {
+  margin-top: 0;
+}
+.nocturne .legal-callout > :last-child {
+  margin-bottom: 0;
+}
+.nocturne .legal-prose > aside.legal-callout {
+  margin-top: clamp(40px, 6vw, 64px);
+}
+
+/* normas numeradas: o número vem do <ol>, não de um título "1." solto */
+.nocturne .legal-rules {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: regra;
+}
+.nocturne .legal-rules > li {
+  position: relative;
+  padding-left: 44px;
+  counter-increment: regra;
+}
+.nocturne .legal-rules > li::before {
+  content: counter(regra);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  color: var(--color-accent-300);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.nocturne .legal-rules > li > p:last-child,
+.nocturne .legal-rules > li > ul:last-child {
+  margin-bottom: 0;
+}
+.nocturne .legal-rules ul > li {
+  padding-left: 0;
+}
+.nocturne .legal-rules ul > li::before {
+  content: none;
+}
+
+.nocturne .legal-related {
+  margin-top: clamp(48px, 7vw, 80px);
+  padding-top: 24px;
+  border-top: 1px solid var(--color-divider);
+}
+.nocturne .legal-related h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+.nocturne .legal-related ul,
+.nocturne .not-found-links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nocturne .legal-related a,
+.nocturne .not-found-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text);
+  font-size: 15px;
+}
+.nocturne .legal-related a svg,
+.nocturne .not-found-links a svg {
+  color: var(--color-accent-300);
+}
+.nocturne .not-found-links {
+  border-top: 1px solid var(--color-divider);
+}
+
+/* política de cookies: estado da categoria e a lista dos cookies */
+.nocturne .cookie-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+.nocturne .cookie-status {
+  font-size: 13px;
+  color: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+.nocturne .cookie-status[data-on='true'] {
+  color: var(--color-open-text);
+}
+.nocturne .legal-prose .cookie-list {
+  gap: 0;
+  border-top: 1px solid var(--color-divider);
+}
+.nocturne .legal-prose .cookie-list > li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+.nocturne .legal-prose .cookie-list > li::before {
+  content: none;
+}
+.nocturne .cookie-list code,
+.nocturne .ck-details code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-accent-300);
+}
+.nocturne .cookie-list dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 18px;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+.nocturne .cookie-list dt {
+  font-size: 12px;
+  color: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+.nocturne .cookie-list dd {
+  margin: 0;
+  color: var(--color-text);
+}
+@media (max-width: 560px) {
+  .nocturne .cookie-list dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nocturne .cookie-list dl > div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+/* ── Impressão das normas e políticas ──────────────────────────────────────── */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    padding: 0 !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+  .print-area * {
+    color: #000 !important;
+    background: transparent !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ── Banner de cookies: entrada em CSS e vista detalhada no tema ─────────────── */
+.ck-overlay {
+  animation: ckFade 260ms ease-out both;
+}
+.ck-sheet {
+  animation: ckRise 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes ckFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ckRise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-overlay,
+  .ck-sheet {
+    animation: none;
+  }
+}
+.ck-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ck-back {
+  margin: 0 0 10px;
+}
+.ck-categories {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ck-category {
+  padding: 14px 16px;
+  border: 1px solid rgba(233, 233, 237, 0.14);
+  border-radius: 12px;
+}
+.ck-category-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ck-category-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #e9e9ed;
+}
+.ck-required {
+  font-size: 12px;
+  font-weight: 400;
+  color: color-mix(in srgb, #e9e9ed 62%, transparent);
+}
+.ck-category-desc {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: color-mix(in srgb, #e9e9ed 72%, transparent);
+}
+/* interruptor: o input real fica por cima, invisível, então toque, teclado e
+   leitor de tela falam com o controle nativo */
+.ck-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 44px;
+}
+.ck-switch input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ck-switch input:disabled {
+  cursor: not-allowed;
+}
+.ck-switch span {
+  position: absolute;
+  top: 10px;
+  left: 2px;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(233, 233, 237, 0.22);
+  transition: background 180ms ease-out;
+}
+.ck-switch span::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e9e9ed;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ck-switch input:checked + span {
+  background: #3b82f6;
+}
+.ck-switch input:checked + span::after {
+  transform: translateX(20px);
+}
+.ck-switch input:disabled + span {
+  opacity: 0.55;
+}
+.ck-switch input:focus-visible + span {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+.ck-details {
+  margin-top: 8px;
+  font-size: 13px;
+  color: color-mix(in srgb, #e9e9ed 72%, transparent);
+}
+.ck-details summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: #93c5fd;
+  cursor: pointer;
+}
+.ck-details ul {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ck-details li {
+  display: grid;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(233, 233, 237, 0.1);
+}
+
+/* ── Botão flutuante do RD Station ─────────────────────────────────────────────
+   O RD injeta um botão de WhatsApp próprio (configurado na conta do RD, não
+   aqui) junto com o script de rastreamento do /freepass. No celular ele ficava
+   no canto direito, por cima da barra de ações, ao lado do botão de WhatsApp do
+   site — dois ícones iguais, e o do RD não sabe qual unidade a pessoa está
+   vendo. Some só o botão flutuante; o rastreamento e o formulário seguem. O
+   ideal é desligá-lo também no painel do RD (popups → botão flutuante). */
+.floating-button[class*='rdstation-popup'] {
+  display: none !important;
+}
+
 /* ── Redes sociais ─────────────────────────────────────────────────────────────
    O alvo tem 44px mesmo com um glifo de 18px: no toque, o que vale é a área,
    não o desenho. A borda é o mesmo filete das outras superfícies.
@@ -2022,38 +2999,38 @@ html[data-theme='nocturne'] ::-webkit-scrollbar-thumb:hover {
   transform: translateY(0);
 }
 
-/* ── Reveal: a assinatura única das seções informativas ────────────────────────
-   opacidade + translateY curto, uma curva só, uma vez por sessão. A distância
-   cai em telas compactas — 14px num monitor lê como intenção, num celular lê
-   como a página tremendo.
+/* ── Reveal: entrada que não esconde informação ────────────────────────────────
+   Antes o bloco nascia com opacidade ZERO e só aparecia ao cruzar a viewport:
+   quem rolava rápido atrás de um horário via faixas vazias acendendo. Agora o
+   texto está sempre legível (parte de 70%) e só assenta 8px em 380ms. A
+   animação acompanha quem lê devagar e não cobra nada de quem tem pressa.
 
    Sem `[data-reveal]` o elemento é simplesmente visível: o atributo só aparece
-   depois que o observador montou, então nada fica escondido se o JS falhar.
+   depois que o observador montou, então nada depende do JS para existir.
    ──────────────────────────────────────────────────────────────────────────── */
 .nocturne [data-reveal] {
   transition:
-    opacity var(--dur-editorial) var(--ease-arch),
-    transform var(--dur-editorial) var(--ease-arch);
+    opacity 380ms var(--ease-arch),
+    transform 380ms var(--ease-arch);
 }
 .nocturne [data-reveal='out'] {
-  opacity: 0;
-  transform: translateY(14px);
+  opacity: 0.7;
+  transform: translateY(8px);
 }
 .nocturne [data-reveal='in'] {
   opacity: 1;
   transform: none;
 }
 
-@media (max-width: 640px) {
-  .nocturne [data-reveal='out'] {
-    transform: translateY(10px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .nocturne [data-reveal='out'] {
     opacity: 1;
     transform: none;
+  }
+  .nocturne .unit-hero-photo img,
+  .nocturne .hero-frame,
+  .nocturne .schedule-sheet-page {
+    animation: none;
   }
 }
 
@@ -2572,40 +3549,3 @@ main:focus {
   }
 }
 
-/* No site claro (rotas legadas) a folha acompanha o fundo da página. */
-:root:not([data-theme='nocturne']) .ck-sheet {
-  color: #0f172a;
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.12);
-}
-:root:not([data-theme='nocturne']) .ck-title {
-  color: #0f172a;
-}
-:root:not([data-theme='nocturne']) .ck-text {
-  color: #475569;
-}
-:root:not([data-theme='nocturne']) .ck-btn {
-  color: #0f172a;
-  border-color: rgba(15, 23, 42, 0.22);
-}
-:root:not([data-theme='nocturne']) .ck-btn:hover {
-  background: rgba(15, 23, 42, 0.05);
-}
-:root:not([data-theme='nocturne']) .ck-btn-accent {
-  color: #ffffff;
-  background: #1e40af;
-  border-color: #1e40af;
-}
-:root:not([data-theme='nocturne']) .ck-btn-accent:hover {
-  background: #2563eb;
-  border-color: #2563eb;
-}
-:root:not([data-theme='nocturne']) .ck-close {
-  color: #475569;
-}
-:root:not([data-theme='nocturne']) .ck-links {
-  color: #64748b;
-}
-:root:not([data-theme='nocturne']) .ck-link {
-  color: #1d4ed8;
-}

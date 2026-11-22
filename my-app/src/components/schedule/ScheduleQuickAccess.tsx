@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { unitsData } from '@/lib/constants/units-data'
+import ArrowIcon from '@/components/shared/ArrowIcon'
 
 export default function ScheduleQuickAccess() {
   return (
@@ -15,9 +16,6 @@ export default function ScheduleQuickAccess() {
         scrollMarginTop: 88,
       }}
     >
-      <p className="kicker" style={{ marginBottom: 10 }}>
-        Acesso rápido
-      </p>
       <div
         style={{
           display: 'flex',
@@ -61,7 +59,7 @@ export default function ScheduleQuickAccess() {
               <strong>{unit.name}</strong>
               <small>{unit.city}</small>
             </span>
-            <span aria-hidden="true">→</span>
+            <ArrowIcon size={18} />
           </Link>
         ))}
       </div>

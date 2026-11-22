@@ -1,9 +1,18 @@
-// components/CustomSelect.tsx
 'use client'
 
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { HiChevronDown } from 'react-icons/hi'
+/**
+ * O seletor dos formulários — `<select>` nativo, de propósito.
+ *
+ * Cada formulário tinha a sua cópia de um menu desenhado à mão: uma lista
+ * branca que abria por cima da página, com destaque amarelo (aula
+ * experimental, sugestões) ou roxo (trabalhe aqui), sem rótulo ligado ao
+ * campo, sem estado aberto/fechado para o leitor de tela e sem teclado. No
+ * celular, de onde vem quase todo o acesso, o nativo abre o seletor do
+ * próprio sistema: maior, rolável, com o polegar. O visual do campo fechado é
+ * o mesmo dos outros inputs; a lista aberta é a do aparelho.
+ */
+
+import { useId } from 'react'
 
 interface Option {
   value: string
@@ -18,101 +27,73 @@ interface CustomSelectProps {
   error?: string
   required?: boolean
   label?: string
+  name?: string
 }
 
 export default function CustomSelect({
   options,
   value,
   onChange,
-  placeholder = "Selecione uma opção",
+  placeholder = 'Selecione uma opção',
   error,
   required = false,
-  label
+  label,
+  name,
 }: CustomSelectProps) {
-  const [isOpen, setIsOpen] = useState(false)
-
-  const selectedOption = options.find(option => option.value === value)
-
-  const handleSelect = (optionValue: string) => {
-    onChange(optionValue)
-    setIsOpen(false)
-  }
+  const id = useId()
+  const errorId = `${id}-erro`
 
   return (
-    <div className="relative custom-select">
+    <div className="custom-select">
       {label && (
-        <label className="block text-sm font-medium text-flex-light mb-2">
-          {label} {required && '*'}
+        <label htmlFor={id} className="block text-sm font-medium text-flex-light mb-2">
+          {label} {required && <span className="text-red-400">*</span>}
         </label>
       )}
-      
-      <div className="relative">
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          className={`w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-left text-flex-light focus:ring-2 focus:ring-flex-primary focus:border-transparent transition-all duration-200 ${
-            error ? 'border-red-400' : ''
-          }`}
-        >
-          <div className="flex items-center justify-between">
-            <span className={selectedOption ? 'text-flex-light' : 'text-flex-light/50'}>
-              {selectedOption ? selectedOption.label : placeholder}
-            </span>
-            <motion.div
-              animate={{ rotate: isOpen ? 180 : 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <HiChevronDown className="text-flex-light/70" />
-            </motion.div>
-          </div>
-        </button>
 
-        <AnimatePresence>
-          {isOpen && (
-            <>
-              {/* Backdrop */}
-              <div
-                className="fixed inset-0 z-10"
-                onClick={() => setIsOpen(false)}
-              />
-              
-              {/* Dropdown */}
-              <motion.div
-                initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                transition={{ duration: 0.15 }}
-                className="absolute top-full left-0 right-0 mt-1 bg-white/95 backdrop-blur-lg border border-gray-200/50 rounded-lg shadow-2xl z-20 max-h-60 overflow-y-auto"
-              >
-                {options.map((option, index) => (
-                  <motion.button
-                    key={option.value}
-                    type="button"
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.02 }}
-                    onClick={() => handleSelect(option.value)}
-                    className={`w-full px-4 py-3 text-left text-gray-800 hover:bg-flex-primary/10 transition-colors duration-150 ${
-                      value === option.value ? 'bg-flex-primary/20 text-flex-primary font-medium' : ''
-                    } ${index === 0 ? 'rounded-t-lg' : ''} ${index === options.length - 1 ? 'rounded-b-lg' : ''}`}
-                  >
-                    {option.label}
-                  </motion.button>
-                ))}
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
+      <div className="custom-select-field">
+        {/* sem o atributo `required`: a validação é do react-hook-form, e o
+            balão nativo do navegador apareceria antes da mensagem do site */}
+        <select
+          id={id}
+          name={name}
+          value={value}
+          onChange={event => onChange(event.target.value)}
+          aria-required={required || undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          data-empty={value ? undefined : 'true'}
+        >
+          <option value="" disabled>
+            {placeholder}
+          </option>
+          {options.map(option => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <svg
+          className="custom-select-chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="m4 6 4 4 4-4" />
+        </svg>
       </div>
 
       {error && (
-        <motion.p
-          initial={{ opacity: 0, y: -5 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-red-400 text-sm mt-1"
-        >
+        <p id={errorId} role="alert" className="text-red-400 text-sm mt-1">
           {error}
-        </motion.p>
+        </p>
       )}
     </div>
   )

@@ -6,6 +6,10 @@ import { useParams } from 'next/navigation'
 import { ScheduleService } from '@/utils/scheduleService'
 import type { Schedule } from '@/types/schedule'
 import { getUnitBySlug, unitWhatsAppUrl, unitsData } from '@/lib/constants/units-data'
+import ArrowIcon from '@/components/shared/ArrowIcon'
+import { UnitWeek } from '@/components/shared/HoursBoard'
+import { TodayHours, UnitStatusBadge } from '@/components/shared/UnitLive'
+import PdfSheet from '@/components/schedule/PdfSheet'
 
 type ScheduleKind = 'musculacao' | 'crossfit'
 type ScheduleState = Record<ScheduleKind, Schedule | null>
@@ -67,7 +71,6 @@ export default function SchedulePage() {
     return (
       <article className="schedule-page">
         <div className="schedule-state">
-          <p className="kicker">Grade de aulas</p>
           <h1>Unidade não encontrada</h1>
           <p>Escolha uma das unidades disponíveis para continuar.</p>
           <Link className="btn btn-primary" href="/horarios#grades-coletivas">
@@ -85,8 +88,8 @@ export default function SchedulePage() {
   return (
     <article className="schedule-page">
       <div className="schedule-page-inner">
-        <Link className="btn btn-ghost schedule-back" href="/horarios#grades-coletivas">
-          ← Todas as grades
+        <Link className="back-link" href="/horarios#grades-coletivas">
+          <ArrowIcon back /> Todas as grades
         </Link>
 
         <nav className="schedule-unit-tabs" aria-label="Escolher unidade">
@@ -102,28 +105,21 @@ export default function SchedulePage() {
           ))}
         </nav>
 
+        {/* O topo responde "está aberto agora?" e sai do caminho: a grade
+            começa logo abaixo. O parágrafo de introdução repetia o aviso do
+            rodapé ("consulte a recepção") e empurrava a grade para a segunda
+            tela; o botão "Atualizar grade" refazia o que o carregamento já faz. */}
         <header className="schedule-hero">
-          <div>
-            <p className="kicker">{unit.city} · Grade atualizada</p>
-            <h1>Grade de aulas<br />{unit.name}</h1>
-            <p>
-              Consulte a programação atual da unidade. Para confirmar vagas ou alterações do dia,
-              fale diretamente com a recepção.
-            </p>
-          </div>
+          <h1>
+            Grade de aulas <span>{unit.name}</span>
+          </h1>
 
           <div className="schedule-hero-meta">
-            <div>
-              <span>Funcionamento</span>
-              <strong>Seg–Sex&nbsp;&nbsp;{unit.hours.weekdays}</strong>
+            <div className="schedule-hero-now">
+              <UnitStatusBadge unit={unit} />
+              <TodayHours unit={unit} />
             </div>
-            <div>
-              <span>Contato</span>
-              <strong>{unit.phone}</strong>
-            </div>
-            <button className="btn btn-secondary" type="button" onClick={loadSchedules} disabled={loading}>
-              {loading ? 'Atualizando…' : 'Atualizar grade'}
-            </button>
+            <UnitWeek unit={unit} />
           </div>
         </header>
 
@@ -131,7 +127,6 @@ export default function SchedulePage() {
           <LoadingState />
         ) : error ? (
           <div className="schedule-state" role="alert">
-            <p className="kicker">Falha de conexão</p>
             <h2>Não foi possível carregar a grade</h2>
             <p>{error}</p>
             <button className="btn btn-primary" type="button" onClick={loadSchedules}>
@@ -167,18 +162,17 @@ export default function SchedulePage() {
               <section className="schedule-viewer" aria-labelledby="schedule-viewer-title">
                 <div className="schedule-viewer-header">
                   <div>
-                    <p className="label-sm">Documento oficial</p>
                     <h2 id="schedule-viewer-title">{activeLabel}</h2>
-                    <p>Atualizado em {formatUpdated(activeSchedule.updatedAt)}</p>
+                    <p>Atualizada em {formatUpdated(activeSchedule.updatedAt)}</p>
                   </div>
                   <div className="schedule-viewer-actions">
                     <a
-                      className="btn btn-primary"
+                      className="btn btn-secondary"
                       href={activeSchedule.imageUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Abrir em tela cheia ↗
+                      Tela cheia
                     </a>
                     <a
                       className="btn btn-secondary"
@@ -192,20 +186,15 @@ export default function SchedulePage() {
                   </div>
                 </div>
 
-                <div className="schedule-pdf-shell">
-                  <iframe
-                    key={activeSchedule.imageUrl}
-                    src={`${activeSchedule.imageUrl}#toolbar=1&navpanes=0&scrollbar=1`}
-                    className="schedule-pdf-frame"
-                    title={`Grade de ${activeLabel} — Flex ${unit.name}`}
-                    loading="lazy"
-                  />
-                </div>
+                <PdfSheet
+                  key={activeSchedule.imageUrl}
+                  src={activeSchedule.imageUrl}
+                  title={`Grade de ${activeLabel.toLowerCase()} da Flex ${unit.name}`}
+                />
               </section>
             ) : (
               <section className="schedule-state">
-                <p className="kicker">{activeLabel}</p>
-                <h2>Grade ainda não publicada</h2>
+                <h2>Grade de {activeLabel.toLowerCase()} ainda não publicada</h2>
                 <p>A programação desta modalidade não está disponível no momento.</p>
                 <a
                   className="btn btn-primary"
@@ -223,17 +212,20 @@ export default function SchedulePage() {
           </>
         )}
 
-        <aside className="schedule-notice">
-          <div>
-            <p className="label-sm">Antes de ir</p>
-            <h2>Informações importantes</h2>
-          </div>
+        <section className="schedule-notice" aria-labelledby="schedule-notice-title">
+          <h2 id="schedule-notice-title">Antes de ir</h2>
           <ul>
             <li>Horários podem sofrer alterações em feriados.</li>
-            <li>Para agendamento e disponibilidade, consulte a recepção.</li>
+            <li>
+              Vagas e mudanças do dia: fale com a recepção pelo{' '}
+              <a href={unitWhatsAppUrl(unit)} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>{' '}
+              ou pelo telefone <a href={`tel:+55${unit.phone.replace(/\D/g, '')}`}>{unit.phone}</a>.
+            </li>
             <li>A programação exibida é a versão mais recente cadastrada pela unidade.</li>
           </ul>
-        </aside>
+        </section>
       </div>
     </article>
   )

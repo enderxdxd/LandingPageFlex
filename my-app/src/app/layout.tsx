@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Barlow, Barlow_Condensed, Inter } from 'next/font/google'
 import './globals.css'
-import AnimationProvider from '@/components/providers/AnimationProvider'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import LayoutWrapper from '@/components/layout/LayoutWrapper'
 import { Analytics } from '@vercel/analytics/next'
@@ -133,9 +132,10 @@ export default function RootLayout({
           Pular para o conteúdo
         </a>
         <ErrorBoundary>
-          <AnimationProvider>
-            <LayoutWrapper>{children}</LayoutWrapper>
-          </AnimationProvider>
+          {/* O AnimationProvider que envolvia o site registrava GSAP +
+              ScrollTrigger em todas as páginas para um contexto que nenhum
+              componente lia. As animações que sobraram são CSS. */}
+          <LayoutWrapper>{children}</LayoutWrapper>
         </ErrorBoundary>
         <Analytics />
         <RDStationScript />

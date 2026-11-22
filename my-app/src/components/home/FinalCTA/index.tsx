@@ -97,7 +97,7 @@ export default function FinalCTA() {
           >
             Falar no WhatsApp
           </a>
-          <a className="btn btn-ghost" href="#localizacao" style={{ padding: '13px 18px' }}>
+          <a className="btn btn-ghost" href="#unidades" style={{ padding: '13px 18px' }}>
             Ver endereços
           </a>
         </Reveal>

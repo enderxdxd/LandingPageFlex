@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Reveal from '@/components/shared/Reveal'
 import { getUnitBySlug } from '@/lib/constants/units-data'
+import ArrowIcon from '@/components/shared/ArrowIcon'
 
 type Shape = 'wide' | 'tall' | 'portrait'
 type GalleryPhoto = { src: string; unit: string; slug: string; room: string; shape: Shape }
@@ -125,11 +126,11 @@ export default function Galeria() {
                     className="gallery-arrow"
                     aria-hidden="true"
                     style={{
-                      fontSize: 13,
+                      display: 'inline-flex',
                       color: 'color-mix(in srgb, var(--color-text) 40%, transparent)',
                     }}
                   >
-                    →
+                    <ArrowIcon size={13} />
                   </span>
                 </div>
               </Link>

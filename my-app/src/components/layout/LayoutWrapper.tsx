@@ -2,8 +2,6 @@
 
 import { usePathname } from 'next/navigation'
 import { ReactNode, useEffect } from 'react'
-import Navigation from '@/components/layout/Navigation'
-import Footer from '@/components/layout/Footer'
 import Header from '@/components/layout/Header'
 import FooterNocturne from '@/components/layout/FooterNocturne'
 import MobileActionBar from '@/components/layout/MobileActionBar'
@@ -13,14 +11,11 @@ import CookieBanner from '@/components/CookieBanner'
 export default function LayoutWrapper({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const isAppRoute = pathname.startsWith('/chamados') || pathname.startsWith('/admin')
-  const isNocturneRoute =
-    pathname === '/' ||
-    pathname === '/procedimentos' ||
-    pathname === '/sugestoes' ||
-    pathname === '/trabalhe-aqui' ||
-    pathname === '/freepass' ||
-    pathname.startsWith('/unidades/') ||
-    pathname.startsWith('/horarios')
+  /* Todo o site público usa o tema escuro. O ramo do site antigo (outro
+     menu, outro rodapé, tema claro) sobrou só para as páginas legais e a 404,
+     que agora também são do tema — e o menu antigo, importado aqui, levava o
+     framer-motion para o pacote de TODAS as páginas mesmo sem aparecer. */
+  const isNocturneRoute = !isAppRoute
 
   useEffect(() => {
     /**
@@ -50,26 +45,19 @@ export default function LayoutWrapper({ children }: { children: ReactNode }) {
     return <>{children}</>
   }
 
-  if (isNocturneRoute) {
-    return (
-      <>
-        <div className="nocturne">
-          <Header />
-          <main id="conteudo" tabIndex={-1}>{children}</main>
-          <FooterNocturne />
-          <MobileActionBar />
-          <WhatsAppFab />
-        </div>
-        <CookieBanner />
-      </>
-    )
-  }
-
   return (
     <>
-      <Navigation />
-      <main id="conteudo" tabIndex={-1}>{children}</main>
-      <Footer />
+      <div className="nocturne">
+        <Header />
+        <main id="conteudo" tabIndex={-1}>{children}</main>
+        <FooterNocturne />
+        {/* fixos na tela, mas dentro de um marco: o leitor de tela anuncia
+            "Atalhos de contato" em vez de achar dois botões soltos */}
+        <aside aria-label="Atalhos de contato">
+          <MobileActionBar />
+          <WhatsAppFab />
+        </aside>
+      </div>
       <CookieBanner />
     </>
   )

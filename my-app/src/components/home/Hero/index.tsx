@@ -126,7 +126,13 @@ export default function Hero() {
         </div>
 
         {/* o índice: legenda da foto, seletor e link, no mesmo elemento */}
-        <ul className="hero-index">
+        {/* enquanto gira sozinho, a barra da unidade em cena enche no tempo do
+            giro — mostra que a foto vai trocar e quando, sem texto nenhum */}
+        <ul
+          className="hero-index"
+          data-auto={!held && !reduced ? 'true' : undefined}
+          style={{ ['--hero-rotate' as string]: `${ROTATE_MS}ms` }}
+        >
           {unitsData.map((u, i) => (
             <li key={u.slug}>
               <Link

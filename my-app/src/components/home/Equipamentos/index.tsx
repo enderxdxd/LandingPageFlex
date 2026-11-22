@@ -24,8 +24,7 @@ const BRANDS = [
     qualifier: 'Peso livre · padrão olímpico',
     copy: 'Equipamentos voltados ao treinamento com pesos livres e à preparação de força.',
     image: CROSSFIT,
-    logo: '/images/brands/eleiko.svg',
-    squareLogoCanvas: true,
+    logo: { src: '/images/brands/eleiko.svg', width: 200, height: 200, shown: 74 },
     alt: 'Anilhas e barras no CrossFit Box da unidade Alphaville',
     photoFirst: true,
   },
@@ -34,8 +33,7 @@ const BRANDS = [
     qualifier: 'Cardio e força',
     copy: 'Soluções para treinamento cardiovascular e exercícios de força.',
     image: PALMAS_CARDIO,
-    logo: '/images/brands/life-fitness.svg',
-    squareLogoCanvas: false,
+    logo: { src: '/images/brands/life-fitness.svg', width: 190, height: 32, shown: 22 },
     alt: 'Estações Life Fitness na unidade Palmas',
     photoFirst: false,
   },
@@ -44,8 +42,10 @@ const BRANDS = [
     qualifier: 'Força · plate loaded',
     copy: 'Equipamentos voltados ao treinamento de força com carga em anilhas.',
     image: PALMAS_FORCA,
-    logo: '/images/brands/hammer-strength.svg',
-    squareLogoCanvas: true,
+    // arte oficial da Life Fitness (versão empilhada, branca, do topo de
+    // lifefitness.com/brands/hammer-strength). A anterior era um letreiro de
+    // 16 unidades de altura perdido num quadro quadrado de 192 — saía minúsculo.
+    logo: { src: '/images/brands/hammer-strength.svg', width: 244, height: 100, shown: 46 },
     alt: 'Área de força com máquinas Hammer Strength',
     photoFirst: true,
   },
@@ -74,20 +74,22 @@ function BrandPhoto({ src, alt }: { src: string; alt: string }) {
  * parceiro em fundo escuro é monocromático: o filtro achata o SVG para branco e
  * a opacidade o coloca abaixo do nome da marca na hierarquia, sem descaracterizá-lo.
  */
-function BrandLogo({ src, name, square }: { src: string; name: string; square: boolean }) {
+type Logo = (typeof BRANDS)[number]['logo']
+
+function BrandLogo({ logo, name }: { logo: Logo; name: string }) {
   return (
-    /* os SVGs de canvas quadrado trazem a marca pequena no meio de muito ar;
-       casá-los por altura de caixa deixaria o Eleiko com 8px de letra. A altura
-       aqui é ÓPTICA — o que importa é as três marcas pesarem igual na página. */
-    <div style={{ marginTop: 22, height: square ? 74 : 34, display: 'flex', alignItems: 'center' }}>
+    /* cada arquivo tem um formato (o do Eleiko é quadrado, com a marca pequena
+       no meio de muito ar), então a altura de cada um é escolhida a olho: o
+       que importa é as três marcas pesarem igual na página, não medirem igual */
+    <div style={{ marginTop: 22, height: Math.max(logo.shown, 34), display: 'flex', alignItems: 'center' }}>
       <Image
-        src={src}
+        src={logo.src}
         alt={`Logotipo ${name}`}
-        width={square ? 200 : 190}
-        height={square ? 200 : 34}
+        width={logo.width}
+        height={logo.height}
         unoptimized
         style={{
-          height: square ? 74 : 22,
+          height: logo.shown,
           width: 'auto',
           maxWidth: 220,
           objectFit: 'contain',
@@ -239,11 +241,7 @@ export default function Equipamentos() {
                 >
                   {brand.copy}
                 </p>
-                <BrandLogo
-                  src={brand.logo}
-                  name={brand.name}
-                  square={brand.squareLogoCanvas}
-                />
+                <BrandLogo logo={brand.logo} name={brand.name} />
               </div>
             )
             const photo = <BrandPhoto key="photo" src={brand.image} alt={brand.alt} />
