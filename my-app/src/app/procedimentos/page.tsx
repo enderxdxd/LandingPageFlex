@@ -57,6 +57,7 @@ const unitNames: Record<string, string> = {
 // Mapeia nomes dos procedimentos
 const procedureNames: Record<string, string> = {
   'cancelamento': 'Cancelamento de Plano',
+  'simulacao-cancelamento': 'Simulação de Cancelamento',
   'transferencia-credito': 'Transferência de Crédito (R$)',
   'transferencia-dias': 'Transferência de Dias',
   'trancamento': 'Lançamento de Trancamento',
@@ -284,6 +285,7 @@ export default function Procedimentos() {
               required
               options={[
                 { value: 'cancelamento', label: 'Cancelamento de Plano' },
+                { value: 'simulacao-cancelamento', label: 'Simulação de Cancelamento' },
                 { value: 'transferencia-credito', label: 'Transferência de Crédito (R$)' },
                 { value: 'transferencia-dias', label: 'Transferência de Dias' },
                 { value: 'trancamento', label: 'Lançamento de Trancamento' },

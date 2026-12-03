@@ -241,6 +241,17 @@ export async function POST(request: NextRequest) {
       console.log('🎯 IDs dos emails enviados:', results.map(r => r.data?.id));
     }
 
+    /* Nenhum e-mail saiu (servidor de e-mail fora do ar, credencial errada):
+       a rota respondia 200 e o formulário mostrava "enviado" para algo que não
+       chegou a ninguém. Agora o visitante vê o erro e pode tentar de novo ou
+       ir pelo WhatsApp. O motivo técnico fica só no log do servidor. */
+    if (results.length === 0) {
+      return NextResponse.json(
+        { success: false, error: 'Não foi possível enviar agora. Tente novamente ou fale conosco pelo WhatsApp.' },
+        { status: 502 }
+      );
+    }
+
     return NextResponse.json({ 
       success: results.length > 0,
       message: results.length > 0

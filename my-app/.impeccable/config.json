@@ -20,6 +20,11 @@
         ],
         "createdAt": "2026-09-24T13:24:09.928Z",
         "reason": "Claude: idem — template de e-mail HTML, nao UI do site."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-03T13:51:42.028Z"
       }
     ]
   }
